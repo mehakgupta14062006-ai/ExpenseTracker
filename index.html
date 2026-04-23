@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Finance Snapshot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal Finance Snapshot</p>
+          <h1>Log money in and out. Let the week explain itself.</h1>
+          <p class="hero-text">
+            Track everyday spending and income, then get automatic weekly
+            insights and realistic budgeting nudges without building a giant
+            spreadsheet.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <div class="currency-control">
+            <label class="currency-label" for="currency">Currency</label>
+            <select id="currency" aria-label="Select currency"></select>
+          </div>
+          <button id="seed-demo" class="secondary-button" type="button">
+            Load demo week
+          </button>
+          <button id="reset-data" class="ghost-button" type="button">
+            Clear all data
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <p class="section-label">New Entry</p>
+            <h2>Add income or spending</h2>
+          </div>
+
+          <form id="transaction-form" class="transaction-form">
+            <div class="segmented-control" role="tablist" aria-label="Entry type">
+              <button
+                class="segment is-active"
+                type="button"
+                data-type="expense"
+                aria-pressed="true"
+              >
+                Expense
+              </button>
+              <button
+                class="segment"
+                type="button"
+                data-type="income"
+                aria-pressed="false"
+              >
+                Income
+              </button>
+            </div>
+
+            <input type="hidden" id="entry-type" name="type" value="expense" />
+
+            <label>
+              Amount
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+              />
+            </label>
+
+            <label>
+              Category
+              <select id="category" name="category" required></select>
+            </label>
+
+            <label>
+              Date
+              <input id="date" name="date" type="date" required />
+            </label>
+
+            <label>
+              Note
+              <input
+                id="note"
+                name="note"
+                type="text"
+                maxlength="80"
+                placeholder="Groceries, salary, coffee run..."
+              />
+            </label>
+
+            <button class="primary-button" type="submit">Save entry</button>
+          </form>
+        </section>
+
+        <section class="panel snapshot-panel">
+          <div class="panel-heading">
+            <p class="section-label">This Week</p>
+            <h2>Snapshot</h2>
+          </div>
+
+          <div id="summary-cards" class="summary-cards"></div>
+
+          <div class="budget-band">
+            <div>
+              <p class="budget-label">Suggested weekly spending cap</p>
+              <p id="budget-cap" class="budget-value">$0</p>
+            </div>
+            <p id="budget-caption" class="budget-caption"></p>
+          </div>
+        </section>
+
+        <section class="panel insights-panel">
+          <div class="panel-heading">
+            <p class="section-label">Weekly Insights</p>
+            <h2>What changed</h2>
+          </div>
+
+          <div id="insight-list" class="insight-list"></div>
+
+          <div class="insight-chart">
+            <div
+              id="weekly-pie-chart"
+              class="pie-chart"
+              role="img"
+              aria-label="Weekly spending category chart"
+            ></div>
+            <div>
+              <p id="pie-total" class="pie-total"></p>
+              <div id="pie-legend" class="pie-legend"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel suggestions-panel">
+          <div class="panel-heading">
+            <p class="section-label">Budget Coach</p>
+            <h2>Simple next steps</h2>
+          </div>
+
+          <div id="suggestion-list" class="suggestion-list"></div>
+        </section>
+
+        <section class="panel trends-panel">
+          <div class="panel-heading">
+            <p class="section-label">Spending Breakdown</p>
+            <h2>Category pulse</h2>
+          </div>
+
+          <div id="category-breakdown" class="category-breakdown"></div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-heading">
+            <p class="section-label">History</p>
+            <h2>Recent activity</h2>
+          </div>
+
+          <div id="transaction-history" class="transaction-history"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="empty-state-template">
+      <div class="empty-state">
+        <p>No entries yet.</p>
+        <span>Start with one income or expense and the dashboard will fill in.</span>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
